@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>Easter Memorial Scroll 2026 – Saint Helen</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Libre+Franklin:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #0E0E12;
+    font-family: 'Libre Franklin', sans-serif;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .ambient-glow {
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 900px;
+    height: 700px;
+    background: radial-gradient(
+      ellipse at 50% 60%,
+      rgba(210, 150, 60, 0.10) 0%,
+      rgba(180, 110, 40, 0.05) 35%,
+      rgba(120, 70, 20, 0.02) 60%,
+      transparent 80%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .warm-wash {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(180, 120, 50, 0.04) 0%,
+      transparent 30%,
+      transparent 80%,
+      rgba(180, 120, 50, 0.02) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .header {
+    text-align: center;
+    padding: 55px 60px 0;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 5;
+  }
+
+  .candle-container {
+    position: relative;
+    width: 60px;
+    height: 140px;
+    margin: 0 auto 20px;
+  }
+
+  .candle-body {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32px;
+    height: 90px;
+    background: linear-gradient(180deg, #E8DCC8 0%, #D4C9B0 40%, #C4B89A 100%);
+    border-radius: 3px 3px 4px 4px;
+  }
+
+  .candle-body::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px; right: -1px;
+    height: 8px;
+    background: linear-gradient(180deg, #F0E8D8, #E0D4BE);
+    border-radius: 3px 3px 0 0;
+  }
+
+  .wick {
+    position: absolute;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 14px;
+    background: linear-gradient(180deg, #2A2018, #4A3828);
+    border-radius: 1px;
+  }
+
+  .flame-group {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .flame {
+    position: relative;
+    width: 18px;
+    height: 40px;
+    animation: flicker 3s ease-in-out infinite alternate;
+  }
+
+  .flame-outer {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 40px;
+    background: radial-gradient(
+      ellipse at 50% 80%,
+      rgba(255, 180, 50, 0.9) 0%,
+      rgba(255, 140, 30, 0.7) 30%,
+      rgba(220, 90, 10, 0.3) 60%,
+      transparent 80%
+    );
+    border-radius: 50% 50% 40% 40% / 70% 70% 40% 40%;
+    animation: flame-dance 2s ease-in-out infinite alternate;
+  }
+
+  .flame-inner {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 22px;
+    background: radial-gradient(
+      ellipse at 50% 85%,
+      rgba(255, 255, 220, 1) 0%,
+      rgba(255, 230, 140, 0.9) 40%,
+      rgba(255, 190, 60, 0.4) 70%,
+      transparent 100%
+    );
+    border-radius: 50% 50% 40% 40% / 70% 70% 40% 40%;
+    animation: inner-dance 1.8s ease-in-out infinite alternate-reverse;
+  }
+
+  .flame-glow {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(
+      circle,
+      rgba(255, 170, 50, 0.15) 0%,
+      rgba(255, 140, 30, 0.06) 40%,
+      transparent 70%
+    );
+    animation: glow-pulse 4s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  @keyframes flicker {
+    0%, 100% { transform: scaleY(1) scaleX(1); }
+    25% { transform: scaleY(1.04) scaleX(0.97); }
+    50% { transform: scaleY(0.97) scaleX(1.02); }
+    75% { transform: scaleY(1.02) scaleX(0.98); }
+  }
+
+  @keyframes flame-dance {
+    0% { transform: translateX(-50%) rotate(-1deg) scaleY(1); }
+    33% { transform: translateX(-50%) rotate(0.5deg) scaleY(1.05); }
+    66% { transform: translateX(-50%) rotate(-0.5deg) scaleY(0.98); }
+    100% { transform: translateX(-50%) rotate(1deg) scaleY(1.02); }
+  }
+
+  @keyframes inner-dance {
+    0% { transform: translateX(-50%) scaleY(1); opacity: 1; }
+    50% { transform: translateX(-50%) scaleY(1.06); opacity: 0.95; }
+    100% { transform: translateX(-50%) scaleY(0.96); opacity: 1; }
+  }
+
+  @keyframes glow-pulse {
+    0% { opacity: 0.8; transform: translateX(-50%) scale(1); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.05); }
+    100% { opacity: 0.85; transform: translateX(-50%) scale(0.98); }
+  }
+
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 300;
+    color: #F2EBE0;
+    letter-spacing: 3px;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(225, 190, 120, 0.75);
+    letter-spacing: 1px;
+  }
+
+  .divider {
+    width: 160px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(210, 170, 100, 0.35), transparent);
+    margin: 24px auto 0;
+  }
+
+  .scripture {
+    text-align: center;
+    padding: 22px 90px 18px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 5;
+  }
+
+  .scripture p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 23px;
+    font-weight: 300;
+    color: rgba(242, 238, 230, 0.50);
+    line-height: 1.55;
+  }
+
+  .scripture .reference {
+    font-family: 'Libre Franklin', sans-serif;
+    font-style: normal;
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(225, 190, 120, 0.45);
+    margin-top: 8px;
+    display: block;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .names-area {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    padding: 8px 65px 0;
+    z-index: 5;
+  }
+
+  .page {
+    position: absolute;
+    top: 8px; left: 65px; right: 65px; bottom: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 40px;
+    align-content: start;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+
+  .page.active { opacity: 1; }
+
+  .page .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 400;
+    color: rgba(245, 240, 233, 0.82);
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(210, 170, 100, 0.06);
+    line-height: 1.3;
+    letter-spacing: 0.3px;
+  }
+
+  .page .letter-header {
+    grid-column: 1 / -1;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: rgba(225, 190, 120, 0.58);
+    padding: 16px 0 6px;
+    border-bottom: 1px solid rgba(210, 170, 100, 0.12);
+    margin-bottom: 2px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  .footer {
+    flex-shrink: 0;
+    text-align: center;
+    padding: 18px 60px 30px;
+    position: relative;
+    z-index: 5;
+  }
+
+  .footer-divider {
+    width: 100px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(210, 170, 100, 0.2), transparent);
+    margin: 0 auto 18px;
+  }
+
+  .footer .parish-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: rgba(242, 238, 230, 0.52);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .footer .easter-year {
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 14px;
+    color: rgba(242, 238, 230, 0.28);
+    margin-top: 6px;
+    font-weight: 300;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+  }
+
+  .footer .page-indicator {
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 14px;
+    color: rgba(242, 238, 230, 0.22);
+    margin-top: 14px;
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+
+  /* Progress bar */
+  .progress-track {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(210, 170, 100, 0.06);
+    z-index: 10;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, rgba(210, 170, 100, 0.15), rgba(210, 170, 100, 0.45));
+    border-radius: 0 2px 2px 0;
+    transition: none;
+  }
+
+  .progress-fill.animating {
+    width: 100%;
+    transition: width linear;
+  }
+
+  .vignette {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(
+      ellipse at 50% 50%,
+      transparent 55%,
+      rgba(8, 8, 10, 0.5) 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient-glow"></div>
+<div class="warm-wash"></div>
+<div class="vignette"></div>
+
+<div class="header">
+  <div class="candle-container">
+    <div class="flame-group">
+      <div class="flame-glow"></div>
+      <div class="flame">
+        <div class="flame-outer"></div>
+        <div class="flame-inner"></div>
+      </div>
+    </div>
+    <div class="wick"></div>
+    <div class="candle-body"></div>
+  </div>
+  <h1>In Loving Memory</h1>
+  <h2>Easter Memorial Scroll</h2>
+  <div class="divider"></div>
+</div>
+
+<div class="scripture">
+  <p>"I am the resurrection and the life. Whoever believes in me, even though they die, will live."</p>
+  <span class="reference">John 11:25</span>
+</div>
+
+<div class="names-area" id="namesArea"></div>
+
+<div class="footer">
+  <div class="footer-divider"></div>
+  <div class="parish-name">Saint Helen</div>
+  <div class="easter-year">Easter 2026</div>
+  <div class="page-indicator" id="pageIndicator"></div>
+</div>
+
+<div class="progress-track">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<script>
+const NAMES_PER_PAGE = 28;
+const PAGE_DURATION = 15000;
+const PAUSE_AT_END = 15000;
+
+const ALL_NAMES = [
+"Casimiro & Josefina Abaya","Cipriano & Adela Abaya","Renato Abaya","Sarah Abaya","Sophia Abaya","Margaret Abbattista","Mauro Abbattista","Nicoletta Abbondanza","Shirley & Joe Abraham","Marie & Ted Abrams","Patricia & William Abrams","Robert Abrams","Anne Therese Affleck","John H. Affleck","Louise Affleck","Bishop Patrick V. Ahern","Louise & Fred Ahlers","Melanie Aiello","Allen Aldrich","April Aldrich","Elizabeth Aleck","Jim Allan","Deceased members of the Alt Family","Joseph Amabile","Gio Amores","Mary Anthony","Nathan Anthony Jr.","Derrick Arafanis","Connie & Cliff Archambault","Carmela Armideo","Lee Aronson","Catherine Arvay","Dolores Arvay",
+"Kazimiera & Boleslaw Bajurko","Claire Baker","Ernest Baker","Ernest (Sonny) Balestracci","Joseph & Margaret Baptists","Reno Barbaria","Dawn Barbella","Helen & Joe Barillo","Jean Murphy Barrett","Robert Barrett","Bud & Mary Baudreau","Jim Baudreau","Josephine Bauer","Al Beck","Gus Beck","Maria Beck","Rita Beck","Trudy Beck","Wolfgang & Gertrude Beck","Salvatore Bellomo","Anita Benaric","Catherine Bennis","William Bennis","Maria (Nina) Berardo","John & Helen Berescik","Margaret & Robert Beyer","Valerie Bini","Mary Birle","Oscar Birle","Oscar & Virginia Birle","Paul & Elizabeth Biss","Paul Biss, Jr.","Thomas Black","Rose Blarcom","John Boffa","Connie Bonavito","Peter J. Bonavito","Jacqualyn \u201CJackie\u201D Bono","Connie Bonwit","Andrew Bostinto","Thomas Botte","Patricia Brade","Tom Brade","Mary Brandon","Kenny Brennan","George Broadbent","John Broadbent","Mary & John Broadbent","Rose Marie Broadbent","Sue Broadbent","Andrew Brost III","Andrew Brost, Jr.","Beverly Brown","Jim & Bunny Brown","Vincent Brown","David & Mary Bruce","Christina & Raymond Bruder","John Buerrosse","Amelia Bugante","Deceased members of the Bula Family","Enriquita Bulaclac","Pedro Bulaclac","Deceased members of the Burgdorf Family","Edward Burke","Emily Buurman","Katherine Byrne","Mary Byrnes","Constance Byron","Francis Byron","Mickey Byron",
+"Juan Cabanos","Oscar Cabanos","Venancia Cabanos","Carolyn Caes","Robert Cagnassola","Paul Caliri","Sam Caminiti","Sophie Campagna","Grahm Campbell","Genevieve Cancellieri","Karen Cancellieri","Philip Cancellieri","Paola Capasso","Michael A. Caporaso","Susan Caporaso","Vicentina Caporaso","Michael A. Caporaso Sr.","John & Helen Carcich","Donald Cardinoza","Merrily Cardinoza","Donald Cardinoza, Jr.","Margaret Carey","Rey Carpio","Stephanie Carson","Nicholas Caruso","Gloria Casbar","Deceased members of the Casey Family","Michael Cash Sr.","Leonardo Castillo","Rosalia Castillo","Rosario Castillo","Columbia Castoro","John Castoro","Helen Catterall","Joseph Catterall","Margaret Caufield","Mary Ceklosky","Michael Ceklosky","Roland Chandler","Sara Chandler","Stella Chapman","Dorothy Chesnok","John Chesnok","Mary Patricia Chesnok","Marta China","Matthew Chmieleski","Chester Chrobak","Frances Chrobak","Nomtha Chunda","Josephine & Ignazio Ciraulo","Vincent Ciraulo","Melanie Ciullo","Harry & Madeine Cochran","Lawrence & Irene Cochran","William H. Cochran","Lynn Cognetti","Marguerite Cognetti","Ralph Cognetti","Donatus Colatruglio","Olimpia Colatruglio","Jane Coleman","Lewis Coleman","Tim Coleman","Patricia Collins","Angel Colon","Aurea Colon","Frank Colon","Wanda Conneely","Thomas J. Conneely Sr.","Donald R. Connors","Gloria Connors","James Joseph Connors","Jane Agnes Connors","Salvi Consales","Rose Conte","Tony Conte","Deceased members of the Conway Family","Kathleen Bruce Corkran","Lila Corley","Cecilia Cosgrove","Joaquim Costa","Paulo Costa","Marie Regina Coster","Dick Coughlin","Catherine Coyle","Karen Crane","Mildred Crane","Tori Crisafi","Marie & Rocco Cutinello","Domenick Cutri","Grace Cutri","Jean & Charles Cyga","Malgorzata Czapiewska",
+"Jean Dailey","Bob & Elizabeth Daly","MaryAnn Daly","Kevin Daly, Jr.","Annetta & Francesco D\u2019Ambrogio","Connie & Tony D\u2019Amico","Deceased members of the Danelski Family","Chris Dauber","Larry Dauber","Arlene Daurio","Patrick Daurio","Jane & Dick Davis","Darius de Leon","Connie DeGennaro","Patrick DeGennaro","Kathleen Deignan","John Delaney","Francesca Delgado","Barbara DeLoretto","Michael Denora","Tom Denora","Eugene F. Dervin Jr.","Robert & Marian D\u2019Ettore","Raymond & Teresa Dibble","Salvatore DiBenedetto","Lauterio & Adeline DiBiagio","Deceased members of the DiBiagio Family","Lou & Stu Dickson","Joseph DiMaria","Patricia DiMaria","Dominick DiPierro","Patricia DiStefano","James P Doherty","John & Mary Doherty","Stanley Dombrowski","Manuel Domingues","Lucy Domizio","Marguerite Domizio","Joseph Domizio Sr.","Loretta Donato","Helen Doris","Robert Doris","Leona Dougherty","Thomas Dougherty III","Thomas Dougherty Jr.","Thomas Dougherty Sr.","Marie Dowd","Timothy Dowling","Nancy Doyle","Marie Dromgulle","Nancy Drumm","Ressurrei\u00E7\u00E3o Duarte","Harry & Sally Dulan","Jim Dulan","Kara Dulan","Mary Dulan","Gerald Durkin","Raymond D\u2019Uva",
+"Mildred & Charles Emanuele","Richard Emmons","Mary English","Roy Ennis","Katherine Eyth","William Eyth",
+"Carmen Fajardo","Gerald Fajardo","Louis Fajardo","Leo Farley","Margaret Farley","Raymond Farley MD","Vincent Favaloro","Helen & Vince Fealy","Joan & Vince Fealy","Paul Fehn","Tadeusz Felis","Ann Ferguson","Margaret Fernandez","Michael Fernandez","Ralph Fernandez","Richard Fernandez","Helen Ferrando","Joseph Ferrando","William Ferrando","Alipio Ferreira","Isaura Ferreira","Pedro Ferreira","Rosario Ferrero","Deceased members of the Ferricane Family","Marilyn Ferrity","Thomas & Vita Festa","Russ & Dorothea Fiedler","George Fischetti","Steven Fisher","Thomas Fleming","Paul Forrester","Genevieve & Joseph Fortunato","Robert Fortunato","Nelson Foucher","Francis & Lillian Fox","Louise & Benny Fraioli","Valerie Fraioli","Kathleen Fratello","Tanya Freeman","Julia French","Raymond French","Marie Frino","Michael Frino","Robert & Anna Fritschy","Raymond A. Fritschy Sr.","Peter Fuller","Marc Eric Fusillo","Marc T. Fusillo",
+"Rosemary Gagliardi","Deceased members of the Gallagher Family","Gene & Adele Gatens","Elaine Gelinne","Rebecca Geller","Ann Geoghegan","Anne Gerba","Eleanor Gerber","Adam Gerlach","John Gerlach","Mary Gerlach","Adam Gerlach Jr.","Diana & Bunky Geschickter","Charlotte Gessler","Josephine & Anthony Ghader","Vincent & Mary Giammalvo","Theresa Giasi","Nora Gilliland","Kathleen Gilmartin","Andrew Gioia","Nicholas Gismondi","Francis Gmitter","George Gmitter","Mary Gmitter","Elizabeth Golden","Cara Liander Gordon","Sabina & Jozef Gospodarski","Jose Gotay","Barbara Goyette","Anna & Sam Graziano","Veronica Greenaway","Yolanda Gregov","Deceased member of the Grice Family","Deceased members of the Grieco Family","Martin Griffith","Cassie & John Q. Griffith III","Connie & John Q. Griffith Jr.","Rose & Francis Grimm","Stephen Griscti","Maryann Grosso","Thomas Guido","Cecilia Guion","Thomas Guion",
+"Peg Haglin","Joan Haley","John & Peggy Hamill","Robert Hamilton IV","George Harbt","Msgr. William C. Harms","Gene & Claire Harz","Gene & Helen Harz","Carmella Haughom","Frank & Judith Hawrylak","Mary & Joseph Heffernan","Anne & William Heinbokel","Kenneth Helland","Katherine Heller","Barbara Henderson","Greer F. Henderson","Greer K. Henderson","Helen Henderson","Jack Higgins","Maryann Higgins","Charles Hild","Helen Hild","James Hild","Deceased members of the Hildebrandt Family","Anthony Hillyer","Michelle Hillyer","Aurora C. Hoare","Aurora M. Hoare","George P. Hoare Jr.","George P. Hoare Sr.","Charlie & Mary Hoens","Jeff Hoens","Doris R. Hoer","Barbara Hoesly","Elizabeth Hofman","Mark A. Hofman","Steven Hofman","Nancy Kay Holmes","Joy Honeycutt","Ann Marie Hopkins","George Hoptay","Joan Hoptay","Mary Hoptay","Stephen Hoptay Sr.","Timothy Houlihan","Patrick & Sheila Houston","Gail Howard","Daniel J. Hussey",
+"Antonia Illardo","Anna & George Iuzzolino","Deceased members of the Iuzzolino Family",
+"John Walter Jackmin","Christopher Jacob","Violet Jacob","Stevan Jakobovic","Jeff Janota","Arline Janssens","Susan Jones","Mary Louise Jones","George Jones III","Christopher Juliano","William Jurick","William & Florence Jurick","Deceased members of the Jurick Family",
+"Patrice Kaczka","Betty Kadoorie","Mary Kahwaty","Joan Keegan","Dan Kelly","Grace & Will Kelly","Thomas Kelly","Deceased members of the Kelly Family","Kenneth Keneally","Dennis Kilkenny","Ryan Koellhoffer","Anne Koenke","Edmund Koenke","Eddie Koons","Edward Koons","Jeanne Koons","Frances & Walter Kosinski","Ronald Kosinski Sr.","Alberta & John Koval","Regina Kretkowski","Carmella & Daniel Kritak","Myron Kucharski","Blanche Kush","Frank Kush","John Kuzma","Pamela Kuzma",
+"Mark LaMotta","Catherine Lane","John Lane","Martin Lane","Maureen Lane","Mary & Tom Langton","Edward Lara","Roasario Lara","Karen Lasinski","Raymond Lasinski","Peter Laskaris","Mable & Walter Laterveer","Deceased members of the Laudati Family","Members of the Leary Family","William Lebers","Gloria (Aya) Ledoux","Lucien Lessard","Kathryn Lindquist","Andrew James Llera","Michael & Susan Locascio","Dave Logar","John Lombardi","Maria & James Lombardi","Mary & Vincenzo Lombardi","Joan Lombardo","Joseph Lombardo","Deceased members of the Lombardo Family","Deceased members of the Looram Family","Ana Maria Lopez de Rodriguez","Angelina & Ralph Lorenzo","Joseph Lorenzo Sr.","Albert Henry Lospinoso","Susan Luskey","Jessica Lutkenhouse","Anna & George Luzzolino",
+"Muriel & Robert MacDonald","Dolores Macon","Lillian Madzi","Joseph Maffeo","Virginia Maguire","John & Helen Makar","Connie Malinowsky","Linda Malinowsky","Tom Malinowsky","Kimberlee Maloney","Dorothy Mamola","Francis Mamola","Deceased members of the Marchitelli Family","Debbie Marcin","Aristides Maria","Susan Marian","Henry Marino","Vivian Marino","Hanna & Conrado Martinez","Edward Martucci","Anthony Marzano","Nicole Marzano","Vincent Marzano","Lena & Angie Mascaritola","Christopher Masciale","Victor R. Mason","Andrew Massa","Irene Massa","Robert Massa","Kathleen Mastrangelo","Richard Mastrangelo","Edward & Catherine Matera","John Materra","Jean I. Mathes","William J. & Sophia Mathes","Mary E. Mathes","William A. Mathes","Albert & Marylou Mathes Holmes","Russell Mathes Miner","Esther Matlosz","Lenny Matlosz","Philip Matrale","Wayne Mattero","James \u201CJimmy\u201D Mazzola","Kelly Mazzucco","Deceased members of the Mc Teigue Family","Ann Marie, Jim & James McAlarney","Kathy McCabe","Lillian & Daniel McCabe","Patty Dorsey McCabe","Sister Daniel Marie McCabe","Tom McCabe","Dan & Virginia McCarthy","Dolores McCarthy","John R. McConnell","Gerald McCourt","Theresa McCourt","Robert McDowell","Nelli McEneany","Deceased members of the McGettigan Family","Patrick McGlynn","CPL Ronald F. McGovern","Frank J. McGovern","Frank T. McGovern","Julia McGovern","Julia McLaughlin","Peter & Helen McLaughlin","Myles & Pat McLoed","Joseph McMahon","Michael McMahon","Marion & Michael McNamara","Joseph McNelis","Thomas McNelis","John McSharry","Elizabeth McTaggart","Msgr. Thomas Meaney","Elenore Mecca","Joseph Mecca","Virginia Mecca","Harry Meier","Hetty Meier","Jeanne Meier","Kenneth Meier","Jutah Meinl","Rudy Meinl","Barbara P. Melino","William S. Melino","Dolly Merolo","Fannie Merolo","Jack Merolo","Mike Merolo","Nat Merolo","Betty Merritt","Helena, Andrzej, & Ryszard Miazga","J\u00F3zefa Miazga","Katarzyna & Marian Miazga","Mieczys\u0142aw Miazga","Stanislawa Miazga","Waldemar Miazga","Czeslaw, J\u00F3zefa, & Piotr Michalek","Terese Michaud","Donna Miedowicz","Steve Miedowicz","Ann & John Migneco","Roberto Milano","Joseph & Adrienne Miller","Patricia Ann Miner","Barbara Mitarnowski","Ray & Joanne Mitarnowski","Richard Mitarnowski","Stella & Henry Mitarnowski","Deceased members of the Mollica Family","Margaret Monahan","Robert Gill Monahan","Joseph A Monahan Jr.","Joseph A. Monahan Sr.","Charles Mondelli","James Montemurro","Sister Joan Moore","Robert Morrissey","Marc Mruz","Carmelo Mule","Veronica Mule","Bernard & Anne Mullen","Brian Murphy","Dorothy Murphy","Patrick & Debbie Murphy","Margaret L. Murray","Mary Murray","Kathleen Muschett","Richard Mutschler",
+"Edward Nartowitz","Marie Nazario","Ardalene Nease","Aubrey Nease","Edward Nelson","James & Caitlin Nelson","Deceased members of the Nelson Family","Charles Newman","Henry Newman","Jean Newman","Carmen Nieves","Jose (Papi) Nieves","Joseph Nolan","Deceased members of the Nolan Family","Michele A. Nydegger",
+"Donald O\u2019Rourke","Timothy O\u2019Rourke","John O\u2019Brien","Marian O\u2019Brien","James & Maryann O\u2019Leary","Ruth Olenchek","Anna & Wladyslaw Olender","Frank Origliato","Edward R. Orlando","Phillip Orsini","Mario Ortiz","Doug Otte",
+"Louis Padovano III","Kathleen Palamar","Frank A. Palmieri","Yolanda Palmieri","Louise Paolazzi","Rocco Paolazzi","Dorothy Passananti","Joseph & Mary Passananti","Danuta Paszko","Sam & Joan Pauciello","Marc Andre Payette","James Pean","Walter & Stephanie Pechinka","Maria Giovanna Pelella","Paola Pelella","Lucy, Albert & Mary Peluso","Louisa Penaflorida","Romeo Penaflorida","Ronil Penaflorida","John P. & Susan Penberthy","Adam Peppe","Deceased members of the Perro Family","Allen Perry","Thomas Perry","Ben Petraitis","Mary Petrisko","Michael Petrisko","Anne J. Petrusko","Matthew G. Petrusko","William L. Petrusko","Frank Phelan","Aloysius & Irma Philburn","Francis & Margaret Philburn","Margaret Cecilia Philburn","Michael & Margaret Philburn","Norbert & Felecia Phillipps","Mary Pieciak","Ronald Pieciak","Walter Pieciak","Maria & Andrzej Pilecki","Richard Pilecki","Tadeusz Pilecki","Antonio Pineda","Joshua Pineda","Lucrisia Pineda","MaryAnn Pineiro","Frank Pinkos","Tessie Pinkos","Anne & Gene Pisciotta","Giovanna Pizzi","Vincenzo Pizzi","Ferdinando Pizzuto","Helena Boles\u0142aw Plawgo","Michael & Mary Polichetti","Lisa Pomponio","Richard Poskay","Timothy Poskay","Marissa Post","Camille Powers","Maria Madalena Mendes Prata","Justin Pregenzer","Gerard Pregenzer Jr.","Francis Preite","Clare Prime","Frank Prime","John Prokop","Skip Prybylski",
+"Joseph Quattrocchi","John & Eileen Quinlan","John & Ellen Quinlan","Benedict Quinn","Helen Quinn","John Francis Quinn","Maureen & Jack Quinn",
+"Helen Racano","Helen Racano","John Racano","William Rada","Clara Ramer","Raymond Ramer","Paul & Helen Ramsthaler","Carol Ratoff","Joan Alberta Ray","Theodore & Selma Raybert","Migdalia Receta","Dorothy Regan","W. Edmond & Mary Regan","William & Lurietta Regan","Eileen Reidy","Jerry Reidy","Patricia Reilly","Pat Reina","Ric Reina","Dariusz Rekowski","Anita Cheng Renga","Mary Lou Renga","Michael Renga","Richard Renga","Nelly Rengifo","Helen Revello","June & Edwin Reynolds","Edward Rhodes","Frederick Rica","Salvatore Riccobono","Dorothy Riley","Alice & Ernie Rittenhouse","Hugh Rodgers","Nelson & Rosa Rodrigues","Horacio Rodriguez","Jean Rogers","Victor Rose Jr.","Victor Rose Sr.","Daniel Ross","Hal Roth","Marie Rudnicki","Stanley Rudnicki","Thomas Rudnicki","Steve & Margaret Rudo","Salvatore, Marianna & Geraldine Ruggiero","Deceased members of the Ruggiero Family","Deceased members of the Russomanno Family","Robert Rutkowski","Eugene Ryan","John Ryan","Deceased members of the Ryan Family",
+"Peter & Robert Saad","Arlene Sagum","Rosemary Salaycik","Mary Salsbury","Louise & Nick Sangiamo","Patrick Sano","Josephine Sanocki","Edward Sanocki Sr.","Palma Sansone","Salvatore Sansone","Joanna Santamaria","Members of the Santoriello Family","Francisco Santos","Richard Saporito","Nettie & Julian Saracino","Milly Savage","Lynda Savickas","Albert P. & Catherine Sawicki","Frank Sblendorio","Betty Sbordone","Katherine Sbordone","Connie & Louis Scafidi","Frank & Eileen Scaliti","Dr. George & Katherine Schait","Erma Schiavo","Antoinette & Dominick Schifando","Catherine Schifando","Mae & Frank Schifando","Edward G. Sr & Jeanne P Schmicker","Irene & Werner Schmid","Maureen Schmidt","Deceased members of the Schwarz Family","Deceased members of the Sciara Family","Michael Scott","Michael Scotti","George Seaber","Rose Seaber","Richard & Margaret Seagrave","Maria Serrano","Joseph Serrao","Vincent Serrao","Mary Serzan","Joseph Serzan Sr.","David Seyfarth","Gertrude Seyfarth","Russell Seyfarth","Robert Sforzo","Josh Shatesky","Ruth & Bill Shields","Anna Shiviskis","Deceased members of the Shiviskis Family","Elaine Shubeck","John Shubeck","Linda Shuey","Grace & Steve Sibiliski","Annette Silvestro","Edith Simon","Arthur Skalski","Charles Slimos","Josephine Slimos","Mary & Joseph Sluka","Jeffrey Smith","Norbert Smith","Francis & Jozef Socha","Oliver Soko","Thoko Soko","Barbara Soltis","Louis Sorito","Margaret Sorito","Anne Marie Spadora","Julia Spadora","Anthony Spadora Sr.","Dominic & Rose Spero","Antoinette Spittel","Jennie Stahelski","Alta Stark","Ralph Stark","Geraldine Stecz","Mary & William Steiner","Thomas Stemmy","Joseph P. Stowasky","Maria Strazza","Anna Streko","Charles Streko","Tom Streko Sr.","Ana Suarez","Mary Sullivan","Ann Surace","Joseph Surace","Richard Suske","Gregory Swan","Pawel Sywak","Adam Szewczyk","Ellen Szoller","Gregory Szoller","Rudolph Szoller","Edward Szymborski",
+"Evelyn & Herbert Thiel","Aleyamma Thomas","Bess Tiburcio","Michael Ticki","Bill Tisdall","Joan Tisdall","John Titta","Rosalie Torluccio","Michael Toto","Robert Towle","Andy Trackenberg","George Trapp","Jean Trapp","Arline Traynor","John H. Traynor","Raymond & Blanche Truchan","Catherine Truppo","Josephine Truppo","Harry Tuman","Marge Tuman","Wayne Tuman","Olga & Theodore Tyburczy",
+"Andgelo & Faustina Ugenti","Nicole Ugenti","Sophie Unhoch",
+"Bob Van Arnum","Marilyn Van Arnum","Pamela Van Arnum","Susan Van Arnum","William Van Arnum","Marianne Van Veen","Jimmy Vance","Joseph A. Vancio","Rose & Joseph Vancio","Frances Varga","Mary & Julius Varga","Bina Varoli","David Varoli","Mario Varoli","Sondra Varoli","Michael & Mary Varvarik","Michael J. Varvarik","Catherine & Joseph Vazsily","Mariya Velkova","Maria Vella","Thomas Vella","Joanne Veon","Grace & Dominick Verdiglione","Florence Vitello","Stephanie Vitello","Anthony Vivona","Benedict Vivona","Charlene Vivona","Philomena Vivona",
+"George Wagenhoffer","Helen Wagenhoffer","Albin A. Walaszek","Albin V. Walaszek","Helen Walaszek","Christine & Thomas Wall","Bruce Wallace","Margaret Walshe","Kent Walters","Mary Wands","Edward Ward","Marie Ward","Theodore Ward","Theodore Ward Jr.","Deceased members of the Warren Family","Nielva Watkins","Frances Weaver","George & Marian Weaving","Roger & Charlotte Weaving","Denise Webb","Anna & Frederick Weid","Ellen Wells","Harry & Mary Wenk","Mathew & Helen Wenk","Raymond Wernersbach","Susan Wernersbach","Bridget Whelan","Desmond Whelan","Father Patrick Whelan","Michael Whelan","Thomas Whelan","Tomo Whelan","Anne & James Whelehan","Lois Whitehead","Anne Whiteley","Charles & Miriam Wicks","Dorothy & Thomas Wilkinson","Emil Winnicker","Helen Winnicker","Emil Winnicker Jr.","Charles & Ann Wittel","Mary Wojciak","Thadeus Wojciak","William T Wood S.J.","Eunice Wooley","Joseph Wright",
+"Pauline Yarem","Peter Ronald Yarem","Peter Y. Yarem","Elinor Dolores Young",
+"Dawn Zambrano","Blanche & Victor Zazzali","Muriel Zinnie","Richard Zinnie","Andrew Zlydak","Nathan Zoratti","Canaan Zulu","Grace Zulu","Mirella Zurek","Zofia & Waclaw Zydek"
+];
+
+// ============================================================
+// ENGINE
+// ============================================================
+const namesArea = document.getElementById('namesArea');
+const pageIndicator = document.getElementById('pageIndicator');
+const progressFill = document.getElementById('progressFill');
+
+function getLastNameLetter(name) {
+  const familyMatch = name.match(/members?\s+of\s+the\s+(\w)/i);
+  if (familyMatch) return familyMatch[1].toUpperCase();
+  const parts = name.trim().split(/\s+/);
+  let last = parts[parts.length - 1];
+  if (['Jr.','Jr','Sr.','Sr','II','III','IV','MD','S.J.'].includes(last)) {
+    last = parts.length > 1 ? parts[parts.length - 2] : last;
+  }
+  return last.charAt(0).toUpperCase();
+}
+
+const totalPages = Math.ceil(ALL_NAMES.length / NAMES_PER_PAGE);
+const pages = [];
+
+for (let p = 0; p < totalPages; p++) {
+  const pageEl = document.createElement('div');
+  pageEl.className = 'page';
+  const start = p * NAMES_PER_PAGE;
+  const end = Math.min(start + NAMES_PER_PAGE, ALL_NAMES.length);
+  const pageNames = ALL_NAMES.slice(start, end);
+  let currentLetter = '';
+
+  pageNames.forEach((name, i) => {
+    const globalIndex = start + i;
+    const firstLetter = getLastNameLetter(name);
+    const prevName = globalIndex > 0 ? ALL_NAMES[globalIndex - 1] : '';
+    const prevLetter = prevName ? getLastNameLetter(prevName) : '';
+
+    if (firstLetter !== currentLetter) {
+      if (i === 0 && firstLetter === prevLetter) {
+        const header = document.createElement('div');
+        header.className = 'letter-header';
+        header.textContent = firstLetter + ' cont.';
+        pageEl.appendChild(header);
+      } else if (firstLetter !== prevLetter) {
+        const header = document.createElement('div');
+        header.className = 'letter-header';
+        header.textContent = firstLetter;
+        pageEl.appendChild(header);
+      }
+      currentLetter = firstLetter;
+    }
+
+    const nameEl = document.createElement('div');
+    nameEl.className = 'name';
+    nameEl.textContent = name;
+    pageEl.appendChild(nameEl);
+  });
+
+  namesArea.appendChild(pageEl);
+  pages.push(pageEl);
+}
+
+let currentPage = 0;
+
+function startProgress(duration) {
+  // Reset
+  progressFill.classList.remove('animating');
+  progressFill.style.width = '0%';
+  progressFill.style.transitionDuration = '0s';
+
+  // Force reflow so the reset takes effect
+  void progressFill.offsetWidth;
+
+  // Animate
+  progressFill.style.transitionDuration = duration + 'ms';
+  progressFill.classList.add('animating');
+}
+
+function showPage(index, duration) {
+  pages.forEach((p, i) => p.classList.toggle('active', i === index));
+  pageIndicator.textContent = (index + 1) + ' of ' + totalPages;
+  startProgress(duration);
+}
+
+function nextPage() {
+  currentPage++;
+  if (currentPage >= totalPages) {
+    // Show a slower progress bar during the end pause
+    startProgress(PAUSE_AT_END);
+    setTimeout(() => {
+      currentPage = 0;
+      showPage(currentPage, PAGE_DURATION);
+      setTimeout(nextPage, PAGE_DURATION);
+    }, PAUSE_AT_END);
+    return;
+  }
+  showPage(currentPage, PAGE_DURATION);
+  setTimeout(nextPage, PAGE_DURATION);
+}
+
+showPage(0, PAGE_DURATION);
+setTimeout(nextPage, PAGE_DURATION);
+</script>
+
+</body>
+</html>
