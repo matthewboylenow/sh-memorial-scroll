@@ -1,1 +1,0 @@
-# sh-memorial-scroll
